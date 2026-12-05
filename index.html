@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="原创悬疑视觉小说《置信之间》Between Beliefs：被相信的谎言会成真，而每次通关都要抵押一件真实。">
+<title>置信之间 · Between Beliefs</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="title-screen" class="screen visible">
+    <div class="title-inner">
+      <header class="title-logo">
+        <div class="title-eyebrow">原创悬疑视觉小说 · 一场关于相信的公证</div>
+        <h1>置信之间</h1>
+        <div class="title-sub">— BETWEEN BELIEFS —</div>
+        <p class="title-tag">谎言因相信而成真，真实因离场而昂贵。</p>
+      </header>
+      <nav class="title-menu" aria-label="主菜单">
+        <button id="btn-start" class="menu-btn primary-menu">签 收 来 信</button>
+        <button id="btn-continue" class="menu-btn">继续游戏</button>
+        <button id="btn-load" class="menu-btn">读取存档</button>
+        <button id="btn-gallery" class="menu-btn">结局图鉴</button>
+        <button id="btn-config" class="menu-btn">设置</button>
+      </nav>
+      <footer class="title-footer">建议佩戴耳机 · 点击 / 空格推进 · Ctrl 快进<br>本作人物、副本、谜题与台词均为原创</footer>
+    </div>
+  </div>
+
+  <main id="game-screen" class="screen" aria-label="游戏画面">
+    <div id="bg-a" class="bg-layer"></div>
+    <div id="bg-b" class="bg-layer"></div>
+    <div class="rain-glass"></div>
+    <div id="char-layer"></div>
+    <div id="cg-layer"></div>
+    <div id="chapter-card"></div>
+    <div id="fx-layer"></div>
+    <div id="toast" role="status"></div>
+
+    <div id="story-hud">
+      <span id="hud-chapter">BETWEEN BELIEFS</span>
+      <span id="hud-state">信度待证 · 真实未赎</span>
+    </div>
+    <div id="toolbar">
+      <button id="t-clue" class="tool-btn">信物</button>
+      <button id="btn-auto" class="tool-btn">自动</button>
+      <button id="btn-skip" class="tool-btn">快进</button>
+      <button id="t-save" class="tool-btn">存档</button>
+      <button id="t-load" class="tool-btn">读档</button>
+      <button id="t-config" class="tool-btn">设置</button>
+      <button id="t-hide" class="tool-btn">隐藏</button>
+      <button id="t-title" class="tool-btn">标题</button>
+    </div>
+
+    <div id="choice-box" role="group" aria-label="剧情选择"></div>
+
+    <section id="dialog-box" aria-live="polite">
+      <div id="dialog-name"></div>
+      <div id="dialog-text"></div>
+      <div id="next-indicator">◇</div>
+    </section>
+  </main>
+
+  <section id="ending-screen" class="screen">
+    <div id="ending-bg"></div>
+    <div class="ending-overlay">
+      <div id="ending-type">END</div>
+      <h2 id="ending-title"></h2>
+      <p id="ending-text"></p>
+      <div class="ending-btns">
+        <button id="end-load" class="menu-btn">回到最近抉择</button>
+        <button id="end-restart" class="menu-btn">重新签收</button>
+        <button id="end-title-btn" class="menu-btn">返回标题</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal" role="dialog" aria-modal="true"><div id="modal-content"></div></div>
+</div>
+<script src="js/story.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
