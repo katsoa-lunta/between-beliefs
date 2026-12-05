@@ -38,7 +38,7 @@
 
   const S = {
     screen: 'title', label: null, idx: 0,
-    flags: {}, clues: {}, chars: {}, bg: null, bgm: null,
+    flags: {}, clues: {}, chars: {}, bg: null, bgm: null, cg: null,
     playerName: '温笺', chapterTitle: '',
     typing: false, typeTimer: null, fullText: '', typeKind: null,
     waitingChoice: false, auto: false, autoTimer: null, skip: false,
@@ -156,6 +156,7 @@
     });
   }
   function showCG(id) {
+    S.cg = id || null;
     if (!id) { el.cgLayer.classList.remove('visible'); return; }
     el.cgLayer.style.backgroundImage = `url("${ASSET.cg(id)}")`;
     el.cgLayer.classList.add('visible');
@@ -214,12 +215,13 @@
     Object.keys(S.chars).forEach(k => { chars[k] = { ...S.chars[k] }; });
     return {
       label: S.label, idx: S.idx, flags: { ...S.flags }, clues: { ...S.clues }, chars,
-      bg: S.bg, bgm: S.bgm, playerName: S.playerName, chapterTitle: S.chapterTitle,
+      bg: S.bg, bgm: S.bgm, cg: S.cg, playerName: S.playerName, chapterTitle: S.chapterTitle,
       preview: S.currentPreview, time: new Date().toLocaleString('zh-CN', { hour12: false })
     };
   }
+  function currentCheckpoint() { return S.waitingChoice && S.lastChoice ? S.lastChoice : snapshot(); }
   function quickSave() {
-    if (S.label && S.screen === 'game') writeJSON(STORE.auto, snapshot());
+    if (S.label && S.screen === 'game') writeJSON(STORE.auto, currentCheckpoint());
     $('btn-continue').classList.remove('disabled');
   }
 
@@ -359,7 +361,7 @@
     el.charLayer.innerHTML = ''; renderChars();
     if (S.bg) renderBG(S.bg, true);
     S.bgm = null; playBGM(data.bgm || null);
-    showCG(null); setFX(null);
+    showCG(data.cg || null); setFX(null);
     el.dialog.classList.remove('hidden-ui'); el.toolbar.classList.remove('hidden-ui');
     updateHUD(); run();
   }
@@ -386,7 +388,7 @@
         const i = +node.dataset.slot;
         if (mode === 'save') {
           if (!S.label || S.screen !== 'game') return;
-          writeJSON(STORE.save(i), snapshot()); closeModal(); toast(`已保存至档位 ${i}`);
+          writeJSON(STORE.save(i), currentCheckpoint()); closeModal(); toast(`已保存至档位 ${i}`);
         } else {
           const d = readJSON(STORE.save(i), null);
           if (d) { closeModal(); restore(d); }
