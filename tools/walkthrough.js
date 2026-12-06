@@ -27,6 +27,9 @@ function choose(label, options) {
     w_q2: 'w_q2_right',
     w_q3: 'w_q3_d',
     w_q4: 'w_q4_right',
+    w_q5: 'w_q5_right',
+    w_q6: 'w_q6_right',
+    w_q7: 'w_q7_save',
     a1: 'a1_bought',
     a2: 'a3',
     a4_truth1: 'a4_truth1_after',
@@ -87,6 +90,10 @@ assert((state.flags.strikes || 0) === 0, 'TE 最优路线不应留更');
 assert(state.flags.refused_death, '拒收死亡未生效');
 assert(state.clues.letter && state.clues.bell && state.clues.ticket, '关键信物未记录');
 assert(route.includes('c1_third_decision -> c1_solve'), '未经过代笔人话术反杀');
+assert(route.includes('w_q5 -> w_q5_right'), '第五问未选择帽子逻辑正解');
+assert(route.includes('w_q6 -> w_q6_right'), '第六问未选择良性谎言');
+assert(route.includes('w_q7 -> w_q7_save'), '第七问未完成立场抉择');
+assert(route.includes('a2 -> a3'), 'TE 路线未避开死亡证明竞价陷阱');
 
 console.log('=== 《置信之间》TE 最优路线走查 ===');
 console.log(route.join('\n'));

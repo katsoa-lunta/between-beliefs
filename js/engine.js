@@ -21,7 +21,8 @@
   const CHAR_NAMES = {
     cenbo: '岑伯', gengfu: '更夫', shenzheng: '沈证',
     system: '【置信之间】', narr: '', xiaoman: '小满', yuan: '鸢姐',
-    laozhou: '老周', driver: '黑影司机', ke: '其他乘客', seller: '拍卖师'
+    laozhou: '老周', driver: '黑影司机', ke: '剪影买家', seller: '拍卖师',
+    buyer_gray: '灰裘买家', buyer_missing: '缺指买家'
   };
   const ENDINGS = STORY.endings;
   const STORE = {
