@@ -16,7 +16,7 @@
 - 副本三「无声拍卖行」：真实竞价、空白公证册与三句真话反杀
 - 6 个结局：4 个 BE、1 个 NE、1 个 TE；含 TE 清晨 CG 尾声
 
-全剧本共 358 句台词，63 个剧情章节节点，所有分支均可由状态遍历到达。
+全剧本共 446 句台词，75 个剧情章节节点，所有分支均可由状态遍历到达。
 
 ## 操作与系统
 
@@ -33,7 +33,7 @@
 无需安装依赖或构建，使用任意静态 HTTP 服务即可：
 
 ```bash
-python3 -m http.server 8767 --directory /Coze/Drive/game/between-beliefs
+python3 -m http.server 8767  # 在本仓库根目录执行
 ```
 
 打开：`http://localhost:8767/`
